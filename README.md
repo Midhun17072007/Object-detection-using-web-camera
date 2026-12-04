@@ -33,22 +33,76 @@ YOLOv8 Detection
 Display Detected Objects
 ```
 
-## Student Task
+## PROGRAM
+```py
+import cv2
+from ultralytics import YOLO
+from IPython.display import display, Image
+import time
 
-* Capture your own image using the laptop camera.
-* Detect the objects present in the image.
-* Display the final output.
-* Perform the experiment with **3 different scenes**.
+# Load YOLO model
+model = YOLO("yolov8m.pt")
 
-## Submission
+# Open webcam
+cap = cv2.VideoCapture(0)
 
-* Jupyter Notebook (`.ipynb`)
-* Original captured images
-* YOLOv8 output images
-* Screenshot of the final result
+if not cap.isOpened():
+    print("Cannot open webcam")
 
-## GitHub Reference
+else:
+    print("YOLO Detection Started!")
 
-https://github.com/ultralytics/ultralytics
+    # Display first frame inside Jupyter
+    ret, frame = cap.read()
 
-**Platform:** Anaconda + Jupyter Notebook only.
+    if ret:
+        results = model(frame, conf=0.60, verbose=False)
+        annotated = results[0].plot()
+
+        _, buffer = cv2.imencode(".jpg", annotated)
+
+        display_handle = display(
+            Image(data=buffer.tobytes()),
+            display_id=True
+        )
+
+        try:
+            while True:
+                ret, frame = cap.read()
+
+                if not ret:
+                    break
+
+                # Object detection
+                results = model(frame, conf=0.60, verbose=False)
+
+                # Draw bounding boxes
+                annotated = results[0].plot()
+
+                # Convert frame to JPEG
+                success, buffer = cv2.imencode(
+                    ".jpg", annotated
+                )
+
+                if success:
+                    display_handle.update(
+                        Image(data=buffer.tobytes())
+                    )
+
+                time.sleep(0.01)
+
+        except KeyboardInterrupt:
+            print("Detection stopped.")
+
+    cap.release()
+    print("Webcam released.")
+```
+
+
+## OUTPUT
+
+
+
+## RESULT
+The laptop camera was successfully accessed using OpenCV. The captured video frames were processed using the YOLOv8 object detection model, and the detected objects were displayed with their corresponding bounding boxes, class labels, and confidence scores. Thus, the implementation of YOLOv8 object detection using the laptop camera was successfully completed.
+
