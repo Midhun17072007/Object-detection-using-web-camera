@@ -101,6 +101,7 @@ else:
 
 ## OUTPUT
 
+<img width="661" height="540" alt="Screenshot 2026-12-04 140232" src="https://github.com/user-attachments/assets/89ab8c80-6979-4562-975e-726823efef6e" />
 
 
 ## RESULT
